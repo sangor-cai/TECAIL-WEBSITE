@@ -1,479 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>TECAIL - Creating Exceptional Healthcare Product Experiences</title>
-  <meta name="description" content="TECAIL is a Shenzhen-based healthcare product innovation and supply-chain coordination platform. Luma is its pet health product brand." />
-  <meta name="keywords" content="TECAIL, healthcare devices, AI healthcare, smart blood pressure monitor, ECG, wearable health devices, smart glucose meter, Shenzhen, medical technology, family health, FDA MDR CE" />
-
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-
-  <!-- ================= Tailwind 引入（开发用） ================= -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- ================= Tailwind 自定义主题（颜色/字号） ================= -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            /* 医疗紫色体系：主色与分层 */
-            primaryPurple: '#7C3AED',
-            purpleDark: '#5B21B6',
-            purpleMid: '#8B5CF6',
-            purpleSoft: '#DDD6FE',
-            purpleLight: '#F3EFFA',
-            textDark: '#111827',
-            textGray: '#4B5563',
-            pageBg: '#FBFAFF'
-          },
-          fontSize: {
-            'h1': ['3rem', '1.05'],
-            'h2': ['2.25rem', '1.2'],
-            'h3': ['1.25rem', '1.4'],
-            'base': ['1rem', '1.6']
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123a5a">
+  <meta name="description" content="TECAIL works with healthcare brands on home health products, product development, and China-side supply-chain coordination.">
+  <title>TECAIL | Home Healthcare Products</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #FBFAFF; }
+    :root{--ink:#1f2933;--muted:#53636a;--blue:#123a5a;--cyan:#4c9498;--line:#dce4e5;--soft:#f5f8f7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font:16px/1.6 Arial,Helvetica,sans-serif}
+    a{color:inherit}img{display:block;max-width:100%}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{width:190px;height:auto}nav{display:flex;gap:24px;align-items:center}nav a{text-decoration:none;font-size:14px;color:var(--muted)}
+    nav a:hover,nav a:focus-visible{text-decoration:underline;color:var(--blue)}
+    .hero{min-height:620px;display:flex;align-items:center;background:#eef1f0 url("images/tecail-home-health-hero.webp") center/cover no-repeat}
+    .hero-copy{max-width:450px;padding:90px 0}.eyebrow{display:block;color:var(--cyan);font-size:12px;font-weight:700;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(36px,4vw,58px);line-height:1.1;margin:14px 0 22px}
+    h2{font-size:clamp(28px,3vw,40px);line-height:1.2;margin:10px 0 18px}h3{font-size:20px;line-height:1.3;margin-bottom:10px}
+    .lead{font-size:18px;color:#354650;max-width:620px}.hero .lead{max-width:440px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .button{display:inline-flex;align-items:center;min-height:46px;padding:10px 19px;border:1px solid var(--blue);background:var(--blue);color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+    .button.secondary{background:#fff;color:var(--blue)}.button:hover,.button:focus-visible{filter:brightness(.9)}
+    section{scroll-margin-top:20px}.band{padding:80px 0}.soft{background:var(--soft)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:70px}.two p,.item p,.product p,.step p,.brand p,.person p{color:var(--muted)}
+    .about-photo{min-height:340px;background:#e9eff0 url("images/tecail-product-review.webp") center/cover no-repeat}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}.item{border-top:2px solid var(--cyan);padding-top:17px}
+    .product{background:#fff;border:1px solid var(--line);padding:22px}.product h3{margin-bottom:6px}.product p{margin:0;font-size:14px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}.step{border-top:1px solid var(--line);padding-top:15px}
+    .step strong{display:block;color:var(--cyan);margin-bottom:9px}.step p{font-size:14px}
+    .people,.brands{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}.person{border-top:1px solid var(--line);padding-top:17px}
+    .brand{background:#fff;border:1px solid var(--line);padding:27px}.brand small{color:var(--cyan);text-transform:uppercase;font-weight:700}.brand p{margin-bottom:0}
+    .contact{background:var(--blue);color:#fff}.contact p{color:#dce8ed}.email{font-size:clamp(20px,2.5vw,30px);overflow-wrap:anywhere}
+    footer{padding:22px 0;background:#102d43;color:#dce5e9;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:800px){header .wrap{padding:14px 0;flex-wrap:wrap}.logo{width:165px}nav{width:100%;overflow-x:auto;white-space:nowrap;gap:16px}
+      .hero{min-height:700px;align-items:start;background-size:auto 58%;background-position:64% bottom}.hero-copy{padding:48px 0 340px}
+      .two{grid-template-columns:1fr;gap:18px}.grid3,.steps{grid-template-columns:1fr 1fr}.band{padding:58px 0}}
+    @media(max-width:540px){.wrap{width:calc(100% - 32px)}.hero{background-size:auto 40%;min-height:715px;background-position:63% bottom}
+      .hero-copy{padding:38px 0 300px}.lead{font-size:16px}.grid3,.steps,.people,.brands{grid-template-columns:1fr}
+      .about-photo{min-height:210px;background-position:67% center}footer .wrap{display:block}}
   </style>
 </head>
-<body class="font-sans text-textDark bg-pageBg">
-
-  <!-- ====================================================================== -->
-  <!-- HEADER（顶部导航） - 可修改项已在注释中标明 -->
-  <!-- ====================================================================== -->
-  <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
-    <div class="max-w-7xl mx-auto px-6 md:px-8 py-3 md:py-4 flex items-center justify-between">
-      <!-- LOGO 区（可替换 images/web-logo.png） -->
-      <a href="#" class="flex items-center gap-3" aria-label="TECAIL Home">
-        <!-- logo 建议：SVG 或 PNG（透明背景），PC 高度建议 40px，移动 28~32px -->
-        <img src="images/web-logo.png" alt="TECAIL Logo" class="h-8 md:h-10 w-auto" loading="lazy">
-        <span class="text-sm md:text-base font-semibold text-primaryPurple"> </span>
-      </a>
-
-      <!-- 桌面导航（如需修改菜单项或顺序，请在此处调整） -->
-      <nav class="hidden md:flex items-center gap-8 text-textGray text-base" aria-label="Main Navigation">
-        <a href="#about" class="hover:text-primaryPurple transition">About</a>
-        <a href="#products" class="hover:text-primaryPurple transition">Products</a>
-        <a href="#services" class="hover:text-primaryPurple transition">Services</a>
-        <a href="#team" class="hover:text-primaryPurple transition">Team</a>
-        <a href="#contact" class="hover:text-primaryPurple transition">Contact</a>
-      </nav>
-
-      <!-- 操作区：CTA（桌面显示）+ 汉堡（移动） -->
-      <div class="flex items-center gap-3">
-        <!-- 桌面 CTA：可调整文字与链接 -->
-        <a href="#contact" class="hidden md:inline-block bg-purpleDark hover:bg-primaryPurple text-white px-4 py-2 rounded-md text-sm transition">
-          Get in Touch
-        </a>
-
-        <!-- 移动端汉堡按钮 -->
-        <button id="hamburger" aria-label="Open menu" aria-expanded="false" class="md:hidden p-2 rounded-md text-textGray focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
+<body>
+  <header><div class="wrap">
+    <a href="#top" aria-label="TECAIL home"><img class="logo" src="images/tecail-logo-web.png" alt="TECAIL" width="600" height="117"></a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#products">Products</a><a href="#capabilities">Capabilities</a><a href="#brands">Brands</a><a href="#contact">Contact</a></nav>
+  </div></header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title"><div class="wrap"><div class="hero-copy">
+      <span class="eyebrow">Home healthcare · Shenzhen, China</span>
+      <h1 id="hero-title">Home health products, backed by China-side execution.</h1>
+      <p class="lead">TECAIL helps healthcare brands develop home health products and coordinate the suppliers, specifications, and samples needed to move a project forward.</p>
+      <div class="actions"><a class="button" href="#capabilities">Explore our capabilities</a><a class="button secondary" href="#contact">Contact TECAIL</a></div>
+    </div></div></section>
+    <section id="about" class="band"><div class="wrap two">
+      <div><span class="eyebrow">About TECAIL</span><h2>Product work in China, clearly coordinated.</h2></div>
+      <div><p>Based in Shenzhen, TECAIL works with overseas healthcare brands on home health measurement and related products. We help clarify requirements, connect with suitable suppliers, coordinate technical discussions, and follow samples through review and improvement.</p>
+      <p>Our role is to keep communication practical and decisions clear as a project moves from an initial brief toward production preparation.</p></div>
+    </div></section>
+    <div class="about-photo" role="img" aria-label="Illustrative home healthcare product review scene"></div>
+    <section id="products" class="band soft"><div class="wrap">
+      <span class="eyebrow">Product directions</span><h2>Products for everyday health and care.</h2>
+      <p class="lead">Our work spans home measurement and selected personal care categories. Specifications and availability are discussed for each project.</p>
+      <div class="grid3">
+        <div class="product"><h3>Blood pressure monitors</h3><p>Home blood pressure measurement.</p></div>
+        <div class="product"><h3>ECG devices</h3><p>Portable heart monitoring products.</p></div>
+        <div class="product"><h3>Blood glucose monitoring</h3><p>Devices and related product opportunities.</p></div>
+        <div class="product"><h3>Wearable health devices</h3><p>Health monitoring for daily use.</p></div>
+        <div class="product"><h3>Home health measurement</h3><p>Selected products for routine tracking.</p></div>
+        <div class="product"><h3>Personal care products</h3><p>Selected products developed around user needs.</p></div>
       </div>
-    </div>
-
-    <!-- 移动端菜单（默认 hidden，通过 JS 切换） -->
-    <div id="mobileMenu" class="md:hidden hidden bg-white/98 shadow-lg">
-      <nav class="px-6 py-4 flex flex-col gap-3 text-textGray" aria-label="Mobile Navigation">
-        <a href="#about" class="py-2 hover:text-primaryPurple">About</a>
-        <a href="#products" class="py-2 hover:text-primaryPurple">Products</a>
-        <a href="#services" class="py-2 hover:text-primaryPurple">Services</a>
-        <a href="#team" class="py-2 hover:text-primaryPurple">Team</a>
-        <a href="#contact" class="py-2 hover:text-primaryPurple">Contact</a>
-        <a href="#contact" class="mt-2 inline-block bg-purpleDark text-white text-center px-4 py-2 rounded-md">Get in Touch</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ====================================================================== -->
-  <!-- HERO（全屏大图） -->
-  <!-- 建议替换图片：images/hero-placeholder.jpg（1920×1080，WebP/JPG，压缩 100~250KB） -->
-  <!-- ====================================================================== -->
-  <section id="home" class="relative h-screen flex items-center justify-center bg-center bg-cover mt-16"
-           style="background-image: url('images/hero-placeholder.jpg');">
-    <!-- 渐变遮罩增加文字可读性 -->
-    <div class="absolute inset-0 bg-gradient-to-b from-purpleDark/10 via-primaryPurple/40 to-purpleDark/30"></div>
-
-    <div class="relative z-10 px-6 text-center max-w-3xl">
-      <h1 class="text-white font-bold text-h1 mb-4 drop-shadow-lg">
-        Creating Exceptional Healthcare Product Experiences
-      </h1>
-      <p class="text-white/90 text-base md:text-lg mb-6">
-        TECAIL integrates AI and precision medical technologies to deliver trusted home healthcare solutions worldwide.
-      </p>
-      <div class="flex justify-center gap-4">
-        <a href="#products" class="bg-purpleDark hover:bg-primaryPurple text-white px-6 py-3 rounded-md shadow transition">
-          Explore Products
-        </a>
-        <a href="#contact" class="bg-white/90 hover:bg-white text-purpleDark px-6 py-3 rounded-md shadow transition">
-          Contact Us
-        </a>
+    </div></section>
+    <section id="capabilities" class="band"><div class="wrap">
+      <span class="eyebrow">What we do</span><h2>Practical support from brief to sample.</h2>
+      <p class="lead">TECAIL brings product and supplier conversations together so overseas teams can evaluate options and keep work moving.</p>
+      <div class="grid3">
+        <div class="item"><h3>Product requirements</h3><p>Clarify target users, features, specifications, and intended markets before selecting a route.</p></div>
+        <div class="item"><h3>Supplier coordination</h3><p>Identify potential China-side partners and compare their fit with project needs.</p></div>
+        <div class="item"><h3>Sample follow-up</h3><p>Coordinate samples, collect feedback, and track changes between teams.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================== -->
-  <!-- ABOUT（宽幅横幅 + 内容） -->
-  <!-- 横幅图片与 Hero 视觉保持一致比例，图片名：images/about-hero-placeholder.jpg -->
-  <!-- 推荐尺寸：1920×700 (~150-300KB，WebP更好) -->
-  <!-- 如果想在横幅上显示不同关键词，可直接替换下方 <span> 文本 -->
-  <!-- ====================================================================== -->
-  <section id="about" aria-labelledby="about-heading" class="w-full">
-    <!-- About 横幅（full-bleed） -->
-    <div class="relative w-full h-64 md:h-72 lg:h-96 bg-center bg-cover"
-         style="background-image: url('images/about-hero-placeholder.jpg');">
-      <!-- 遮罩 -->
-      <div class="absolute inset-0 bg-gradient-to-b from-purpleDark/60 to-primaryPurple/10"></div>
-      <!-- 关键词覆盖（可替换文本或样式） -->
-      <div class="relative z-10 flex items-center justify-center h-full px-6">
-        <div class="text-center">
-          <p class="text-white text-sm md:text-base mb-2">Brand Positioning</p>
-          <h3 class="text-white font-bold text-2xl md:text-4xl drop-shadow-md">Innovation · AI Technology · Family Health</h3>
-        </div>
+    </div></section>
+    <section class="band soft"><div class="wrap">
+      <span class="eyebrow">How we work</span><h2>A clear path for each project.</h2>
+      <div class="steps">
+        <div class="step"><strong>01</strong><h3>Understand the brief</h3><p>Confirm category, market, priorities, and cooperation model.</p></div>
+        <div class="step"><strong>02</strong><h3>Review options</h3><p>Discuss products, suppliers, and development routes.</p></div>
+        <div class="step"><strong>03</strong><h3>Align samples</h3><p>Review specifications and samples, then document changes.</p></div>
+        <div class="step"><strong>04</strong><h3>Prepare next steps</h3><p>Coordinate quotations, OEM/ODM scope, and production preparation where appropriate.</p></div>
       </div>
-    </div>
-
-    <!-- About 内容主体 -->
-    <div class="max-w-6xl mx-auto px-6 md:px-8 py-12 text-center">
-      <h2 id="about-heading" class="text-h2 font-bold text-primaryPurple mb-4">About Us</h2>
-      <p class="text-textGray text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-        TECAIL is a high-tech company focused on home healthcare products, committed to deeply integrating AI and precision medical technologies. 
-        Headquartered in Shenzhen, China, TECAIL provides trusted, high-quality health solutions to families worldwide, 
-        combining global vision with localized manufacturing capabilities.
-      </p>
-
-      <!-- 三个价值点（参考 lumen 的简洁排列） -->
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 bg-white rounded-xl shadow-sm">
-          <h4 class="font-semibold mb-2 text-purpleDark">AI-driven Accuracy</h4>
-          <p class="text-textGray text-sm">Advanced algorithms for precise, reliable home monitoring.</p>
-        </div>
-        <div class="p-6 bg-white rounded-xl shadow-sm">
-          <h4 class="font-semibold mb-2 text-purpleDark">User-Friendly Design</h4>
-          <p class="text-textGray text-sm">Intuitive interfaces that suit all family ages and scenarios.</p>
-        </div>
-        <div class="p-6 bg-white rounded-xl shadow-sm">
-          <h4 class="font-semibold mb-2 text-purpleDark">Global Compliance</h4>
-          <p class="text-textGray text-sm">Design and manufacturing aligned with FDA/CE/MDR standards.</p>
-        </div>
+    </div></section>
+    <section id="team" class="band"><div class="wrap">
+      <span class="eyebrow">People</span><h2>Product and engineering experience.</h2>
+      <div class="people">
+        <div class="person"><h3>Sangor Cai</h3><p>General Manager / Product Lead</p></div>
+        <div class="person"><h3>Mr. Yang</h3><p>R&amp;D Lead · Medical device hardware and software architect with years of experience.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section id="luma" aria-labelledby="luma-heading" class="py-12 bg-white">
-    <div class="max-w-6xl mx-auto px-6 md:px-8">
-      <p class="text-sm font-semibold text-primaryPurple mb-2">A TECAIL Brand</p>
-      <h2 id="luma-heading" class="text-h2 font-bold text-textDark mb-4">Luma Pet Health</h2>
-      <p class="text-textGray text-base md:text-lg max-w-3xl leading-relaxed">
-        Luma is TECAIL's pet health product brand. It extends our focus on thoughtful health products to the everyday care of pets.
-      </p>
-    </div>
-  </section>
-
-  <!-- ====================================================================== -->
-  <!-- PRODUCTS（卡片网格） -->
-  <!-- 图片建议：images/product-xxx.jpg 或 .webp，尺寸 800×600 或 400×300，根据展示调整 -->
-  <!-- ====================================================================== -->
-  <section id="products" class="py-12 max-w-7xl mx-auto px-6 md:px-8">
-    <h2 class="text-h2 font-bold text-primaryPurple text-center mb-8">Our Core Products</h2>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <!-- Smart Blood Pressure Monitor -->
-      <article class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
-        <img src="images/product-bp-placeholder.jpg" alt="Smart Blood Pressure Monitor" class="w-full h-48 object-cover" loading="lazy">
-        <div class="p-4">
-          <h3 class="text-sm font-semibold text-purpleDark mb-1">Smart Blood Pressure Monitor</h3>
-          <p class="text-textGray text-xs">High-precision sensors with AI algorithms for accurate monitoring and cloud sync.</p>
-        </div>
-      </article>
-
-      <!-- Portable ECG Device -->
-      <article class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
-        <img src="images/product-ecg-placeholder.jpg" alt="Portable ECG Device" class="w-full h-48 object-cover" loading="lazy">
-        <div class="p-4">
-          <h3 class="text-sm font-semibold text-purpleDark mb-1">Portable ECG Device</h3>
-          <p class="text-textGray text-xs">Real-time heart monitoring with intelligent analysis.</p>
-        </div>
-      </article>
-
-      <!-- Wearable Health Devices -->
-      <article class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
-        <img src="images/product-wearable-placeholder.jpg" alt="Wearable Health Devices" class="w-full h-48 object-cover" loading="lazy">
-        <div class="p-4">
-          <h3 class="text-sm font-semibold text-purpleDark mb-1">Wearable Health Devices</h3>
-          <p class="text-textGray text-xs">All-day heart rate, SpO₂, activity tracking and personalized insights.</p>
-        </div>
-      </article>
-
-      <!-- Smart Glucose Meter -->
-      <article class="bg-white rounded-2xl shadow-sm overflow-hidden hover:shadow-md transition">
-        <img src="images/product-glucose-placeholder.jpg" alt="Smart Glucose Meter" class="w-full h-48 object-cover" loading="lazy">
-        <div class="p-4">
-          <h3 class="text-sm font-semibold text-purpleDark mb-1">Smart Glucose Meter</h3>
-          <p class="text-textGray text-xs">Precise diabetes management with cloud data and analytics.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ====================================================================== -->
-  <!-- SERVICES（服务能力） -->
-  <!-- ====================================================================== -->
-  <section id="services" class="py-12 bg-purpleLight">
-    <div class="max-w-6xl mx-auto px-6 md:px-8">
-      <h2 class="text-h2 font-bold text-primaryPurple text-center mb-8">Our Services</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-xl bg-white shadow-sm">
-          <h4 class="text-lg font-semibold text-purpleDark mb-2">Innovative R&D & Design</h4>
-          <p class="text-textGray text-sm">Sensors, algorithms, and UX tailored for home healthcare scenarios.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-white shadow-sm">
-          <h4 class="text-lg font-semibold text-purpleDark mb-2">OEM / ODM</h4>
-          <p class="text-textGray text-sm">Customization, manufacturing and local support for global markets.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-white shadow-sm">
-          <h4 class="text-lg font-semibold text-purpleDark mb-2">Regulatory & After-sales</h4>
-          <p class="text-textGray text-sm">Certification support (FDA/CE/MDR) and technical after-sales service.</p>
-        </div>
+    </div></section>
+    <section id="brands" class="band soft"><div class="wrap">
+      <span class="eyebrow">Our brands</span><h2>TECAIL and Luma.</h2>
+      <div class="brands">
+        <div class="brand"><small>Home healthcare</small><h3>TECAIL</h3><p>Home health products and China-side product and supply-chain coordination for healthcare partners.</p></div>
+        <div class="brand"><small>Pet health and safety</small><h3>Luma</h3><p>FOR THE YEARS AHEAD</p><p>TECAIL's brand for pet health and safety products.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================== -->
-  <!-- TEAM（团队介绍） - 已将介绍优化为自然英文描述（可按需修改） -->
-  <!-- 图片建议：images/team-xxx.jpg，尺寸 600×600（方形）或 800×600，File size 50-200KB -->
-  <!-- ====================================================================== -->
-  <section id="team" class="py-12">
-    <div class="max-w-6xl mx-auto px-6 md:px-8 text-center">
-      <h2 class="text-h2 font-bold text-primaryPurple mb-6">Our Team</h2>
-      <p class="text-textGray max-w-3xl mx-auto mb-8">
-        Experienced cross-disciplinary team including product, engineering, medical advisors and supply chain professionals.
-      </p>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- SANGOR CAI（已翻译优化） -->
-        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
-          <img src="images/team-sangor.jpg" alt="Sangor Cai" class="w-full h-44 object-cover" loading="lazy">
-          <div class="p-4 text-left">
-            <h3 class="font-semibold text-purpleDark">Sangor Cai</h3>
-            <p class="text-textGray text-xs mt-2">
-              Senior Product Lead with over 10 years in the medical device industry. Led many Class II products including blood pressure monitors (BPM), blood glucose meters (BGM), thermometers, and ECG devices. Previously managed medical product portfolios at Lifesense and Liesheng.
-            </p>
-          </div>
-        </div>
-
-        <!-- CALVIN（已翻译优化） -->
-        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
-          <img src="images/team-calvin.jpg" alt="Calvin" class="w-full h-44 object-cover" loading="lazy">
-          <div class="p-4 text-left">
-            <h3 class="font-semibold text-purpleDark">Calvin</h3>
-            <p class="text-textGray text-xs mt-2">
-              Head of Business Development with 10 years of sales and project experience in the medical device field. Maintains partnerships and collaborations with 10+ leading global and regional brands.
-            </p>
-          </div>
-        </div>
-
-        <!-- TAO（已翻译优化） -->
-        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
-          <img src="images/team-tao.jpg" alt="Tao" class="w-full h-44 object-cover" loading="lazy">
-          <div class="p-4 text-left">
-            <h3 class="font-semibold text-purpleDark">Tao Jim</h3>
-            <p class="text-textGray text-xs mt-2">
-              Senior Engineer specializing in medical device hardware and algorithm/software engineering, with more than 10 years' experience in device engineering and embedded systems.
-            </p>
-          </div>
-        </div>
-
-        <!-- 占位 / 更多成员 -->
-        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
-          <img src="images/team-placeholder.jpg" alt="Team Member" class="w-full h-44 object-cover" loading="lazy">
-          <div class="p-4 text-left">
-            <h3 class="font-semibold text-purpleDark">WANG</h3>
-            <p class="text-textGray text-xs mt-2">Quality Expert with years of experience, meticulous and patient, dedicated to ensuring high standards and zero defects in products and services through professional expertise.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================== -->
-  <!-- CONTACT（联系方式 + 表单） -->
-  <!-- 表单为前端示例：注释说明如何接后端（Azure Function / Formspree / Netlify Forms） -->
-  <!-- ====================================================================== -->
-  <section id="contact" class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-6 md:px-8">
-      <h2 class="text-h2 font-bold text-primaryPurple text-center mb-6">Contact Us</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- 左侧：联系信息 -->
-        <div class="space-y-4 text-textGray">
-          <p><strong>Email (public):</strong> <a href="mailto:info@tecail.com" class="text-primaryPurple hover:underline">fangjun.cai@outlook.com</a></p>
-          <p><strong>Business (sales):</strong> <a href="mailto:calvin@tecail.com" class="text-primaryPurple hover:underline">calvin.wong@tecail.com</a></p>
-          <p><strong>Phone:</strong> +86 15302763720</p>
-          <p><strong>Address:</strong> Room 521, 5th Floor, Smart Innovation Valley, Bulong Road, Longhua District, Shenzhen, China</p>
-          <p><strong>Office Hours:</strong> Mon–Fri 09:00–18:00 (GMT+8)</p>
-          <p><strong>Suggested Email Subjects / Keywords:</strong> Medical Health/ BPM / Partnership / OEM/ODM</p>
-
-          <!-- 地图或办公场所截图占位（如需嵌入 Google Maps，请替换为 iframe） -->
-          <div class="mt-4">
-            <img src="images/map-placeholder.jpg" alt="Map placeholder" class="w-full h-40 object-cover rounded-md shadow-sm" loading="lazy">
-            <!-- 注：如果你要嵌入谷歌地图 iframe，请注意域名和隐私政策 -->
-          </div>
-
-          <!-- 社交链接占位 -->
-          <div class="flex items-center gap-4 mt-3">
-            <a href="#" class="text-textGray hover:text-primaryPurple">LinkedIn</a>
-            <a href="#" class="text-textGray hover:text-primaryPurple">Twitter</a>
-            <a href="#" class="text-textGray hover:text-primaryPurple">YouTube</a>
-          </div>
-        </div>
-
-        <!-- 右侧：联系表单（前端占位） -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm">
-          <!-- 注：要在静态站点上接收表单，请将 action 指向后端 endpoint，或使用第三方服务 -->
-          <!-- 示例：使用 Azure Function / Netlify Forms / Formspree 等 -->
-          <form id="contactForm" class="grid grid-cols-1 gap-4" action="#" method="POST" novalidate>
-            <!-- 推荐字段：name / email / company / inquiryType / message -->
-            <input name="name" type="text" placeholder="Full name" class="w-full border border-purpleSoft rounded-md px-3 py-2" required>
-            <input name="email" type="email" placeholder="Email" class="w-full border border-purpleSoft rounded-md px-3 py-2" required>
-            <input name="company" type="text" placeholder="Company (optional)" class="w-full border border-purpleSoft rounded-md px-3 py-2">
-            <select name="inquiryType" class="w-full border border-purpleSoft rounded-md px-3 py-2">
-              <option value="">Select inquiry type</option>
-              <option>Product Inquiry</option>
-              <option>OEM/ODM</option>
-              <option>Partnership</option>
-              <option>Support</option>
-            </select>
-            <textarea name="message" placeholder="Message" class="w-full border border-purpleSoft rounded-md px-3 py-2 h-28"></textarea>
-
-            <div class="flex items-center gap-3">
-              <button type="submit" class="bg-purpleDark hover:bg-primaryPurple text-white px-5 py-2 rounded-md transition">Send Message</button>
-              <button type="button" id="resetBtn" class="text-textGray px-4 py-2 rounded-md border border-purpleSoft">Reset</button>
-            </div>
-
-            <p id="formNotice" class="text-xs text-textGray hidden">Form submission is a demo — integrate with your backend to process messages.</p>
-          </form>
-
-          <!-- 表单集成提示（供开发者参考） -->
-          <!--
-            - Azure Static Web Apps: 可使用 Azure Functions 作为表单处理 endpoint（HTTP trigger）。
-            - Netlify Forms: 在 form 元素上添加 data-netlify="true"，并部署到 Netlify。
-            - Formspree: 将 action 指向 Formspree 的 endpoint。
-            - 安全：后端需验证与防垃圾（captcha、rate limit）。
-          -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ====================================================================== -->
-  <!-- FOOTER（页脚） -->
-  <!-- ====================================================================== -->
-  <footer class="bg-gray-900 text-gray-300 py-8 mt-8">
-    <div class="max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between gap-6">
-      <div>
-        <h4 class="text-white font-semibold">TECAIL</h4>
-        <p class="text-sm text-gray-400 max-w-sm">Enhancing family healthcare through innovation and care.</p>
-      </div>
-
-      <div class="flex gap-8">
-        <div class="text-sm">
-          <p class="text-gray-300 font-semibold">Company</p>
-          <ul class="mt-2 space-y-2">
-            <li><a href="#about" class="hover:text-white">About</a></li>
-            <li><a href="#products" class="hover:text-white">Products</a></li>
-            <li><a href="#services" class="hover:text-white">Services</a></li>
-          </ul>
-        </div>
-
-        <div class="text-sm">
-          <p class="text-gray-300 font-semibold">Contact</p>
-          <ul class="mt-2 space-y-2">
-            <li><a href="mailto:fangjun.cai@outlook.com" class="hover:text-white">fangjun.cai@outlook.com</a></li>
-            <li><a href="mailto:calvin@tecail.com" class="hover:text-white">calvin.wong@tecail.com</a></li>
-            <li class="text-gray-400">+86 15302763720</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-6 text-center text-sm text-gray-500">
-      © 2020-2025 TECAIL Technology Co., Ltd. All rights reserved.
-    </div>
-  </footer>
-
-  <!-- ====================================================================== -->
-  <!-- JS：移动端菜单 & 表单示例行为（均为前端演示，可替换为真实逻辑） -->
-  <!-- ====================================================================== -->
-  <script>
-    // --- 移动端汉堡菜单控制（含 aria-expanded 切换，增强无障碍） ---
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    hamburger.addEventListener('click', () => {
-      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
-      hamburger.setAttribute('aria-expanded', String(!expanded));
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // --- 表单前端演示：阻止默认提交并显示提示（请替换为真实后端提交） ---
-    const contactForm = document.getElementById('contactForm');
-    const formNotice = document.getElementById('formNotice');
-    const resetBtn = document.getElementById('resetBtn');
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      // 简单表单验证示例（可扩展）
-      const name = contactForm.elements['name'].value.trim();
-      const email = contactForm.elements['email'].value.trim();
-      if (!name || !email) {
-        formNotice.classList.remove('hidden');
-        formNotice.textContent = 'Please fill in at least your name and email.';
-        return;
-      }
-      // 模拟提交结果提示
-      formNotice.classList.remove('hidden');
-      formNotice.textContent = 'Form submitted (demo). Integrate with your backend to process messages.';
-      // 如果希望提交后清空表单，打开下一行
-      // contactForm.reset();
-    });
-
-    resetBtn.addEventListener('click', () => {
-      contactForm.reset();
-      formNotice.classList.add('hidden');
-    });
-  </script>
-
-  <!-- ====================================================================== -->
-  <!-- 文件/图片结构建议（放在 repository README 或注释中）：
-        /index.html
-        /images/
-          web-logo.png                (建议 SVG/PNG, <200KB)
-          hero-placeholder.jpg        (1920x1080, WebP/JPG, 100-300KB)
-          about-hero-placeholder.jpg  (1920x700, WebP/JPG)
-          product-bp-placeholder.jpg  (800x600 或 400x300)
-          product-ecg-placeholder.jpg
-          product-wearable-placeholder.jpg
-          product-glucose-placeholder.jpg
-          team-sangor.jpg             (600x600 或 800x600)
-          team-calvin.jpg
-          team-tao.jpg
-          team-placeholder.jpg
-          map-placeholder.jpg         (800x400)
-       建议图片格式：WebP（首选）或压缩 JPG；team 图可为方形头像 600x600。
-  ====================================================================== -->
-
+    </div></section>
+    <section id="contact" class="band contact"><div class="wrap two">
+      <div><span class="eyebrow">Start a conversation</span><h2>Tell us what you are working on.</h2><p>Share your product category, target market, and the support you need.</p></div>
+      <div><p>Product development · Supplier coordination · OEM/ODM</p><a class="email" href="mailto:sangor.cai@tecail.com">sangor.cai@tecail.com</a></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year">2026</span> Shenzhen TECAIL Technology Co., Ltd.</span><span>Shenzhen, China</span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
