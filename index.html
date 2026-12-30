@@ -4,8 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#123a5a">
-  <meta name="description" content="TECAIL works with healthcare brands on home health products, product development, and China-side supply-chain coordination.">
-  <title>TECAIL | Home Healthcare Products</title>
+  <title>TECAIL | Healthcare Product Development &amp; China Supply Chain</title>
+  <meta name="description" content="TECAIL coordinates home healthcare product development and China-side supply chains: blood pressure monitors, ECG, glucose monitoring, wearables and OEM/ODM.">
+  <!-- SEO: use verified product categories and buyer intent; meta keywords are an optional legacy field, not a Google ranking signal. -->
+  <meta name="keywords" content="home healthcare product development, healthcare product supply chain China, medical device OEM ODM, blood pressure monitor development, portable ECG devices, blood glucose monitoring, wearable health devices, medical device sample coordination, Shenzhen healthcare products, personal care products">
+  <link rel="canonical" href="https://www.tecail.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TECAIL">
+  <meta property="og:title" content="TECAIL | Healthcare Product Development &amp; China Supply Chain">
+  <meta property="og:description" content="Home healthcare product development and China-side supplier coordination for global healthcare brands.">
+  <meta property="og:url" content="https://www.tecail.com/">
+  <meta property="og:image" content="https://www.tecail.com/images/tecail-social-preview.jpg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
+  <meta property="og:image:alt" content="Illustrative home healthcare product development scene">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TECAIL | Healthcare Product Development &amp; China Supply Chain">
+  <meta name="twitter:description" content="Home healthcare product development and China-side supplier coordination for global healthcare brands.">
+  <meta name="twitter:image" content="https://www.tecail.com/images/tecail-social-preview.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.tecail.com/#organization","name":"TECAIL","url":"https://www.tecail.com/","logo":"https://www.tecail.com/images/tecail-logo-web.png","description":"Healthcare product development and China-side supply-chain coordination for healthcare brands."},{"@type":"WebSite","@id":"https://www.tecail.com/#website","name":"TECAIL","url":"https://www.tecail.com/","inLanguage":"en","publisher":{"@id":"https://www.tecail.com/#organization"}}]}
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root{--ink:#1f2933;--muted:#53636a;--blue:#123a5a;--cyan:#4c9498;--line:#dce4e5;--soft:#f5f8f7}
@@ -14,7 +33,11 @@
     header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .logo{width:190px;height:auto}nav{display:flex;gap:24px;align-items:center}nav a{text-decoration:none;font-size:14px;color:var(--muted)}
     nav a:hover,nav a:focus-visible{text-decoration:underline;color:var(--blue)}
-    .hero{min-height:620px;display:flex;align-items:center;background:#eef1f0 url("images/tecail-home-health-hero.webp") center/cover no-repeat}
+    .logo{filter:url(#brand-red)}
+    .hero{position:relative;display:flex;align-items:center;background:#faf7f4;min-height:min(42vw,740px)}
+    .hero picture{position:absolute;inset:0 0 0 auto;width:74%;mask-image:linear-gradient(to right,transparent,#000 25%)}
+    .hero img{width:100%;height:100%;object-fit:contain;object-position:right center}
+    .hero .wrap{position:relative}.hero .hero-copy{max-width:min(39%,450px);padding:44px 0}
     .hero-copy{max-width:450px;padding:90px 0}.eyebrow{display:block;color:var(--cyan);font-size:12px;font-weight:700;text-transform:uppercase}
     h1,h2,h3,p{margin-top:0}h1{font-size:clamp(36px,4vw,58px);line-height:1.1;margin:14px 0 22px}
     h2{font-size:clamp(28px,3vw,40px);line-height:1.2;margin:10px 0 18px}h3{font-size:20px;line-height:1.3;margin-bottom:10px}
@@ -30,26 +53,51 @@
     .step strong{display:block;color:var(--cyan);margin-bottom:9px}.step p{font-size:14px}
     .people,.brands{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}.person{border-top:1px solid var(--line);padding-top:17px}
     .brand{background:#fff;border:1px solid var(--line);padding:27px}.brand small{color:var(--cyan);text-transform:uppercase;font-weight:700}.brand p{margin-bottom:0}
-    .contact{background:var(--blue);color:#fff}.contact p{color:#dce8ed}.email{font-size:clamp(20px,2.5vw,30px);overflow-wrap:anywhere}
-    footer{padding:22px 0;background:#102d43;color:#dce5e9;font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:20px}
+    .contact{background:var(--blue);color:#fff}.contact p{color:#dce8ed}.contact .eyebrow{color:#a9d7d8}.email{font-size:clamp(20px,2.5vw,30px);overflow-wrap:anywhere}
+    footer{background:#102d43;color:#dce5e9}
+    .footer-main{display:grid;grid-template-columns:1.25fr .65fr minmax(215px,1fr) 1fr;gap:32px;padding:42px 0 34px}
+    .footer-brand img{width:132px;height:auto;margin-bottom:16px;filter:url(#footer-logo)}
+    .footer-main p{max-width:390px;margin:0;color:#d1dde2;font-size:14px}
+    .footer-contact{font-style:normal}
+    .footer-contact a{display:block;width:fit-content}
+    .footer-heading{margin:2px 0 14px;color:#fff;font-size:14px;font-weight:700}
+    .footer-nav{display:grid;gap:8px}
+    .footer-nav a,.footer-contact a{color:#e5eef2;text-decoration:none;font-size:14px}
+    .footer-nav a:hover,.footer-contact a:hover{text-decoration:underline}
+    .footer-contact p+p{margin-top:8px}
+    .footer-bottom{border-top:1px solid #ffffff2b}
+    .footer-bottom .wrap{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#c4d1d7;font-size:12px}
+    @media(max-width:1024px){.hero{flex-direction:column-reverse}.hero picture{position:static;width:100%;mask:none}.hero img{height:auto}.hero .hero-copy{max-width:620px;padding:36px 0 24px}}
+    @media(max-width:980px){.footer-main{grid-template-columns:1fr 1fr;gap:28px}}
     @media(max-width:800px){header .wrap{padding:14px 0;flex-wrap:wrap}.logo{width:165px}nav{width:100%;overflow-x:auto;white-space:nowrap;gap:16px}
-      .hero{min-height:700px;align-items:start;background-size:auto 58%;background-position:64% bottom}.hero-copy{padding:48px 0 340px}
-      .two{grid-template-columns:1fr;gap:18px}.grid3,.steps{grid-template-columns:1fr 1fr}.band{padding:58px 0}}
-    @media(max-width:540px){.wrap{width:calc(100% - 32px)}.hero{background-size:auto 40%;min-height:715px;background-position:63% bottom}
-      .hero-copy{padding:38px 0 300px}.lead{font-size:16px}.grid3,.steps,.people,.brands{grid-template-columns:1fr}
-      .about-photo{min-height:210px;background-position:67% center}footer .wrap{display:block}}
+      .two{grid-template-columns:1fr;gap:18px}.grid3,.steps{grid-template-columns:1fr 1fr}.band{padding:58px 0}
+      .footer-bottom .wrap{align-items:flex-start;flex-direction:column;justify-content:center;gap:3px;padding:12px 0}}
+    @media(max-width:540px){.wrap{width:calc(100% - 32px)}
+      .hero-copy{padding:38px 0 24px}.hero .button{padding-inline:14px}.lead{font-size:16px}.grid3,.steps,.people,.brands{grid-template-columns:1fr}
+      .about-photo{min-height:210px;background-position:67% center}
+      .footer-main{grid-template-columns:1fr;gap:26px;padding:34px 0 28px}
+      .footer-bottom .wrap{min-height:0;padding:14px 0;align-items:flex-start;flex-direction:column;gap:3px}}
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="brand-red" color-interpolation-filters="sRGB">
+      <!-- Shift the violet accent by its blue-green difference, preserving neutrals and alpha. -->
+      <feColorMatrix values="1 -.35 .35 0 0  0 .88 .12 0 0  0 .81 .19 0 0  0 0 0 1 0"/>
+    </filter>
+    <filter id="footer-logo" color-interpolation-filters="sRGB">
+      <feColorMatrix values="0 0 0 0 1  0 .88 -.88 0 1  0 .81 -.81 0 1  0 0 0 1 0"/>
+    </filter>
+  </svg>
   <header><div class="wrap">
-    <a href="#top" aria-label="TECAIL home"><img class="logo" src="images/tecail-logo-web.png" alt="TECAIL" width="600" height="117"></a>
+    <a class="wordmark" href="#top" aria-label="TECAIL home"><img class="logo" src="images/tecail-logo-web.png" alt="TECAIL" width="600" height="117"></a>
     <nav aria-label="Main navigation"><a href="#about">About</a><a href="#products">Products</a><a href="#capabilities">Capabilities</a><a href="#brands">Brands</a><a href="#contact">Contact</a></nav>
   </div></header>
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title"><div class="wrap"><div class="hero-copy">
+    <section class="hero" aria-labelledby="hero-title"><picture><source media="(max-width:1024px)" srcset="images/home-care-mobile.webp"><img src="images/home-care.webp" width="1672" height="941" fetchpriority="high" alt="Home health monitors, suction unit, handheld nebulizer, electric toothbrush and wearable tracker"></picture><div class="wrap"><div class="hero-copy">
       <span class="eyebrow">Home healthcare · Shenzhen, China</span>
-      <h1 id="hero-title">Home health products, backed by China-side execution.</h1>
-      <p class="lead">TECAIL helps healthcare brands develop home health products and coordinate the suppliers, specifications, and samples needed to move a project forward.</p>
+      <h1 id="hero-title">Home healthcare and personal care products.</h1>
+      <p class="lead">We help brands develop products in China, from choosing a manufacturing partner to reviewing samples and preparing for production.</p>
       <div class="actions"><a class="button" href="#capabilities">Explore our capabilities</a><a class="button secondary" href="#contact">Contact TECAIL</a></div>
     </div></div></section>
     <section id="about" class="band"><div class="wrap two">
@@ -60,14 +108,14 @@
     <div class="about-photo" role="img" aria-label="Illustrative home healthcare product review scene"></div>
     <section id="products" class="band soft"><div class="wrap">
       <span class="eyebrow">Product directions</span><h2>Products for everyday health and care.</h2>
-      <p class="lead">Our work spans home measurement and selected personal care categories. Specifications and availability are discussed for each project.</p>
+      <p class="lead">We work with brands on home monitoring, respiratory care and everyday oral care.</p>
       <div class="grid3">
         <div class="product"><h3>Blood pressure monitors</h3><p>Home blood pressure measurement.</p></div>
         <div class="product"><h3>ECG devices</h3><p>Portable heart monitoring products.</p></div>
-        <div class="product"><h3>Blood glucose monitoring</h3><p>Devices and related product opportunities.</p></div>
+        <div class="product"><h3>Blood glucose monitoring</h3><p>Blood glucose meters and compatible test strips.</p></div>
         <div class="product"><h3>Wearable health devices</h3><p>Health monitoring for daily use.</p></div>
-        <div class="product"><h3>Home health measurement</h3><p>Selected products for routine tracking.</p></div>
-        <div class="product"><h3>Personal care products</h3><p>Selected products developed around user needs.</p></div>
+        <div class="product"><h3>Respiratory care</h3><p>Handheld nebulizers and portable suction units for home care.</p></div>
+        <div class="product"><h3>Personal care</h3><p>Electric toothbrushes, with options for brush heads, cleaning modes and charging.</p></div>
       </div>
     </div></section>
     <section id="capabilities" class="band"><div class="wrap">
@@ -91,8 +139,8 @@
     <section id="team" class="band"><div class="wrap">
       <span class="eyebrow">People</span><h2>Product and engineering experience.</h2>
       <div class="people">
-        <div class="person"><h3>Sangor Cai</h3><p>General Manager / Product Lead</p></div>
-        <div class="person"><h3>Mr. Yang</h3><p>R&amp;D Lead · Medical device hardware and software architect with years of experience.</p></div>
+        <div class="person"><h3>Sangor Cai</h3><p>General Manager / Product Lead</p><p>Sangor has spent more than a decade working on home medical devices and wearables. He draws on his network of suppliers in China to help brands compare manufacturing options, refine specifications and review samples before production.</p></div>
+        <div class="person"><h3>Mr. Yang</h3><p>R&amp;D Lead</p><p>Mr. Yang has years of experience designing hardware and software architectures for medical devices. He works with product and engineering teams to assess technical requirements and resolve issues raised during sample reviews.</p></div>
       </div>
     </div></section>
     <section id="brands" class="band soft"><div class="wrap">
@@ -107,7 +155,37 @@
       <div><p>Product development · Supplier coordination · OEM/ODM</p><a class="email" href="mailto:sangor.cai@tecail.com">sangor.cai@tecail.com</a></div>
     </div></section>
   </main>
-  <footer><div class="wrap"><span>© <span id="year">2026</span> Shenzhen TECAIL Technology Co., Ltd.</span><span>Shenzhen, China</span></div></footer>
+  <footer>
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <img src="images/tecail-logo-web.png" width="600" height="117" alt="TECAIL">
+        <p>Based in Shenzhen, we help brands develop home healthcare and personal care products, from initial design to production planning.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Company</h2>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About TECAIL</a>
+          <a href="#products">Products</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#brands">Our brands</a>
+        </nav>
+      </div>
+      <div class="footer-contact">
+        <h2 class="footer-heading">Contact</h2>
+        <p>Product &amp; Partnerships<a href="mailto:sangor.cai@tecail.com">sangor.cai@tecail.com</a></p>
+        <p>Sales &amp; Business Development<a href="mailto:calvin.wong@tecail.com">calvin.wong@tecail.com</a></p>
+      </div>
+      <address class="footer-contact">
+        <h2 class="footer-heading">Office</h2>
+        <p>Room 521, 5th Floor<br>Smart Innovation Valley<br>Bulong Road, Longhua District<br>Shenzhen, China</p>
+        <p><a href="tel:+8615302763720">+86 153 0276 3720</a></p>
+      </address>
+    </div>
+    <div class="footer-bottom"><div class="wrap">
+      <span>© 2021–<span id="year">2026</span> Shenzhen TECAIL Technology Co., Ltd.</span>
+      <span>All rights reserved.</span>
+    </div></div>
+  </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
